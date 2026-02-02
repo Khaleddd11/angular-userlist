@@ -1,0 +1,54 @@
+<div class="users-list">
+  <header class="users-list__header">
+    <h1 class="users-list__title">Users</h1>
+    <div class="users-list__search-row">
+      <input
+        type="search"
+        class="input"
+        placeholder="email Search"
+        [value]="searchQuery()"
+        (input)="setSearchQuery($any($event.target).value)"
+        aria-label="Search by email"
+      />
+      @if (hasSearchQuery()) {
+        <button type="button" class="btn btn--secondary" (click)="resetSearch()">
+          Reset
+        </button>
+      }
+    </div>
+  </header>
+
+  <div class="users-list__grid">
+    @for (user of filteredUsers(); track user.id) {
+      <article class="card">
+        <div class="card__avatar-wrap">
+          <img
+            [src]="user.profilePicture"
+            [alt]="user.username"
+            class="card__avatar"
+            width="64"
+            height="64"
+          />
+        </div>
+        <div class="card__body">
+          <span [class]="getRoleChipClass(user.role)">
+            {{ user.role | titlecase }}
+          </span>
+          <h2 class="card__username">{{ user.username }}</h2>
+          <dl class="card__meta">
+            <dt>Email</dt>
+            <dd>{{ user.email }}</dd>
+            <dt>Phone</dt>
+            <dd>{{ user.phone }}</dd>
+            <dt>Birthdate</dt>
+            <dd>{{ formatBirthdate(user.birthdate) }}</dd>
+          </dl>
+        </div>
+      </article>
+    }
+  </div>
+
+  @if (filteredUsers().length === 0) {
+    <p class="users-list__empty">No users found.</p>
+  }
+</div>
